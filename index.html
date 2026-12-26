@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151723"><title>知年 · 周知年与江妄</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f3dbba;--text:21px;color:#fff8ee;background:#12141f;font:16px/1.6 "Songti SC","Noto Serif CJK SC","SimSun",serif}
+body,h1,p{margin:0}body{overflow:hidden;user-select:none;-webkit-user-select:none}section{position:fixed;inset:0;overflow:hidden}
+button{touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:.65em;color:inherit;font:inherit;letter-spacing:.1em;background:none;border:0;cursor:pointer;padding:8px;transition:.2s}
+button:disabled{opacity:.4}button:hover,button.on{color:var(--gold);text-shadow:0 0 14px #ffe3b29c}button:focus-visible{outline:1px solid var(--gold)}
+button svg{width:21px;height:21px;flex:none}
+#cover{background:linear-gradient(90deg,#0c11226e,transparent 63%),url(assets/cover.webp) 55% center/cover}
+.title{position:absolute;left:23%;top:51%;width:min(34vw,410px);text-align:center;transform:translate(-50%,-50%);text-shadow:0 3px 25px #121522}
+.en{display:flex;align-items:center;justify-content:center;gap:18px;font:14px Georgia;letter-spacing:.46em;color:var(--gold)}
+.en:before,.en:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,#e9cb9c)}
+.en:after{transform:rotate(180deg)}
+h1{font-size:min(9.7vw,16vh,145px);line-height:1.45;font-weight:400;letter-spacing:.1em;padding-left:.1em;position:relative;margin:1.6vh 0}
+h1 svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2.82em;overflow:visible}
+p{font-size:clamp(16px,1.36vw,21px);letter-spacing:.23em;color:#f1e4d9;margin:2.5vh auto 8vh}
+.primary{width:min(87%,304px);border-radius:40px;border:1px solid #fff3df;background:linear-gradient(105deg,#f3ddbd,#fff4de 53%,#efd2ae);box-shadow:0 6px 38px #0003,inset 0 0 0 3px #f6e6d2,inset 0 0 0 4px #ac84524a;color:#382c29;font-size:19px;letter-spacing:.2em;height:58px}
+.primary:hover{color:#181620;filter:brightness(1.08);transform:translateY(-2px)}
+nav,aside,header,footer{display:flex;align-items:center}nav{justify-content:center;gap:14px;margin-top:20px}nav i{height:15px;width:1px;background:#fff6}nav svg{color:var(--gold)}
+aside,section header{position:fixed;top:max(22px,env(safe-area-inset-top));gap:12px;z-index:3}aside{right:3vw}section header{left:3vw}
+aside button,section header button{border-radius:40px;background:#15152266;backdrop-filter:blur(12px);border:1px solid #fff4;height:44px;min-width:44px}
+.dust{position:absolute;inset:0;pointer-events:none}.dust i{position:absolute;background:#ffe6b9;border-radius:50%;box-shadow:0 0 8px #ffc68a;animation:float 6s infinite alternate ease-in-out}
+@keyframes float{to{transform:translate(8px,-32px);opacity:.1}}
+#blur{position:absolute;inset:-50px;background:center/cover;filter:blur(35px) brightness(.42)}
+#scene{position:absolute;inset:0 0 19%;display:grid;place-items:center;cursor:pointer}
+#frame{width:100%;height:100%;position:absolute;object-fit:contain;max-width:122vh}
+article{position:absolute;bottom:0;width:100%;padding:4vh max(6vw,calc(50vw - 480px)) max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#10131feb 15%,#121522 72%)}
+#line{font-size:var(--text);letter-spacing:.055em;line-height:1.85;min-height:3.65em;cursor:pointer;padding:10px 0;margin-bottom:8px;max-height:34vh;overflow:auto}
+#chapter{padding:0 20px;font-size:15px}footer{gap:15px;font-size:15px}#number{margin-right:auto;font:14px Georgia;color:var(--gold)}#next{color:var(--gold)}
+input{accent-color:var(--gold);width:100%;height:3px;margin:10px 0;cursor:pointer}
+dialog{background:#1b1c29f7;color:inherit;border:1px solid #eacfaa55;padding:0;width:min(760px,94vw);border-radius:18px;max-height:86dvh}
+dialog::backdrop{background:#080912aa;backdrop-filter:blur(12px)}dialog header{justify-content:space-between;padding:14px 5%;border-bottom:1px solid #fff2;color:var(--gold);font-size:21px}
+main{padding:16px 5% 30px;max-height:68dvh;overflow:auto}main button{padding:13px 0}main.list button{width:100%;text-align:left;justify-content:start;border-bottom:1px solid #fff1;letter-spacing:.025em}
+.list span{color:var(--gold);width:6em;flex:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid button{display:block;padding:0;text-align:left;font-size:13px;letter-spacing:0}.grid img{width:100%;display:block;border-radius:6px;margin-bottom:4px}
+main label{display:block;margin:20px 0;color:var(--gold)}main label button{color:white;border:1px solid #fff2;padding:6px 15px;margin:6px;border-radius:20px}main button.on{background:#ffe8c51c;border-color:var(--gold)}
+@media(max-aspect-ratio:1/1){
+#cover{background:linear-gradient(transparent 30%,#10132344 45%,#101322ef 73%,#101322),url(assets/cover.webp) 74% top/auto 78% no-repeat}
+.title{left:50%;top:auto;bottom:max(4vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:96%}h1{font-size:min(23vw,11vh);margin:0}.en{font-size:12px}p{margin:1vh auto 4vh}nav{margin-top:12px}
+#scene{inset:10% 0 33%}article{padding:3vh 5% max(15px,env(safe-area-inset-bottom))}#line{min-height:10em;line-height:1.7;font-size:min(var(--text),5.5vw);max-height:36vh}
+footer{gap:3px;font-size:14px}footer button{padding:8px 5px}#chapter{max-width:49vw;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 12px}aside,section header{gap:6px} .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-height:540px) and (orientation:landscape){.title{width:40%;left:22%}nav{margin-top:6px;font-size:14px;gap:4px}p{margin:0 0 4vh}.primary{height:43px}aside,section header{top:8px}#line{font-size:16px;line-height:1.5;min-height:0;padding:0;margin:0}article{padding-bottom:0}#scene{bottom:26%}footer button{padding:3px}#chapter{font-size:13px}input{margin:0}}
+@media(prefers-reduced-motion:reduce){.dust i{animation:none}}
+#line{text-wrap:pretty}
+@media(max-aspect-ratio:1/1){
+#cover{background-position:center,68% top}
+#chapter{position:fixed;left:50%;top:max(78px,calc(env(safe-area-inset-top) + 51px));transform:translateX(-50%);max-width:98vw;height:38px;background:none;backdrop-filter:none;border:none;font-size:16px;color:#ffe5c7}
+#scene{inset:14% 0 38%}
+#frame{width:110%;max-height:43dvh}
+#line{min-height:min(10em,27dvh);max-height:29dvh}
+article{padding-top:2.2vh}
+}
+@media(max-aspect-ratio:1/1) and (max-height:690px){#chapter{top:56px;font-size:14px}aside,section header{top:8px}#scene{inset:15% 0 41%}#frame{width:100%;max-height:37dvh}#line{padding:0;line-height:1.55;min-height:25dvh}article{padding-bottom:8px}footer{gap:0}footer button{letter-spacing:0}}
+@media(min-aspect-ratio:1/1) and (min-width:1024px){#line{text-wrap:balance}}
+
+html,body,body *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+::selection{background:transparent}
+body{overscroll-behavior:none}
+button,#scene,#line,#frame{touch-action:manipulation}
+button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}
+button:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
+#frame{pointer-events:none;-webkit-user-drag:none}
+#blur{inset:-16px;filter:blur(14px) brightness(.4)}
+.grid img{height:auto;aspect-ratio:504/332;object-fit:cover;background:#292b36}
+#retry{position:fixed;left:50%;top:35%;transform:translateX(-50%);background:#171926ed;padding:12px 22px;border-radius:28px}
+[hidden]{display:none!important}
+@media(pointer:coarse){.dust i{animation:none}section header button,aside button{backdrop-filter:none;background:#101322a6}#chapter{font-size:14px}}
+@media(max-width:450px) and (orientation:portrait){#frame{width:100%}#line{font-size:min(var(--text),6.4vw)}}
+</style><link rel="preload" as="image" href="assets/cover.webp"></head>
+<body>
+<section id="cover"><div class="dust"></div>
+<div class="title">
+<div class="en">ZHI NIAN</div>
+<h1>知年<svg viewBox="0 0 340 178"><ellipse cx="170" cy="89" rx="170" ry="55" transform="rotate(-19 170 89)" fill="none" stroke="#eed6b3" stroke-width=".65"/><path fill="#fff2db" d="M296 5Q297 22 309 23Q297 24 296 41Q295 24 283 23Q295 22 296 5M59 128Q60 139 69 140Q60 141 59 152Q58 141 49 140Q58 139 59 128"/></svg></h1>
+<p>今天，明天，以后都算。</p>
+<button class="primary" id="begin" onclick="go(saved)" data-i="book">开始阅读</button>
+<nav><button onclick="menu(0)" data-i="list">章节目录</button><i></i><button onclick="menu(1)" data-i="image">回忆画廊</button></nav>
+</div></section>
+<section id="reader" hidden>
+<div id="blur"></div><div id="scene" onclick="advance()"><img id="frame" draggable="false" alt="剧情画面"></div>
+<header><button data-i="home" onclick="home()" title="封面"></button><button id="chapter" onclick="menu(0)"></button></header>
+<button id="retry" hidden onclick="showPic(pos)">重新加载画面</button><article><div id="line" onclick="advance()" aria-live="polite"></div>
+<input type="range" min="0" id="seek" aria-label="阅读进度">
+<footer><button onclick="go(pos-1)" id="prev">上一页</button><span id="number"></span><button onclick="toggle()" id="auto">自动</button><button data-i="image" onclick="menu(1)" title="画廊"></button><button onclick="advance()" id="next">下一页</button></footer></article></section>
+<aside><button id="full" title="全屏" data-i="full" onclick="fullscreen()"></button><button title="阅读设置" data-i="set" onclick="menu(2)"></button></aside>
+<dialog id="popup"><header><b id="panel"></b><button title="关闭" data-i="close" onclick="popup.close()"></button></header><main id="items"></main></dialog>
+<script defer src="assets/story.js"></script><script defer src="assets/app.js"></script></body></html>
