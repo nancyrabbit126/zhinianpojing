@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
 [hidden]{display:none!important}
 @media(pointer:coarse){.dust i{animation:none}section header button,aside button{backdrop-filter:none;background:#101322a6}#chapter{font-size:14px}}
 @media(max-width:450px) and (orientation:portrait){#frame{width:100%}#line{font-size:min(var(--text),6.4vw)}}
-</style><link rel="preload" as="image" href="assets/cover.webp"></head>
+#onlyNew{font-size:14px;padding:5px 10px;border:1px solid #eacfaa55;border-radius:20px;letter-spacing:0}#panel{font-size:clamp(15px,4vw,21px)}.grid button small{display:block;color:var(--gold);font-size:13px}</style><link rel="preload" as="image" href="assets/cover.webp"></head>
 <body>
 <section id="cover"><div class="dust"></div>
 <div class="title">
@@ -81,5 +81,5 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
 <input type="range" min="0" id="seek" aria-label="阅读进度">
 <footer><button onclick="go(pos-1)" id="prev">上一页</button><span id="number"></span><button onclick="toggle()" id="auto">自动</button><button data-i="image" onclick="menu(1)" title="画廊"></button><button onclick="advance()" id="next">下一页</button></footer></article></section>
 <aside><button id="full" title="全屏" data-i="full" onclick="fullscreen()"></button><button title="阅读设置" data-i="set" onclick="menu(2)"></button></aside>
-<dialog id="popup"><header><b id="panel"></b><button title="关闭" data-i="close" onclick="popup.close()"></button></header><main id="items"></main></dialog>
-<script defer src="assets/story.js"></script><script defer src="assets/app.js"></script></body></html>
+<dialog id="popup"><header><b id="panel"></b><button hidden id="onlyNew" onclick="menu(1,!newOnly)">只看新增</button><button title="关闭" data-i="close" onclick="popup.close()"></button></header><main id="items"></main></dialog>
+<script defer src="assets/story.js"></script><script defer src="assets/extra.js"></script><script defer src="assets/app.js?v=cg79"></script></body></html>
