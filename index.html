@@ -4,7 +4,7 @@ body,h1,p{margin:0}body{overflow:hidden;user-select:none;-webkit-user-select:non
 button{touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:.65em;color:inherit;font:inherit;letter-spacing:.1em;background:none;border:0;cursor:pointer;padding:8px;transition:.2s}
 button:disabled{opacity:.4}button:hover,button.on{color:var(--gold);text-shadow:0 0 14px #ffe3b29c}button:focus-visible{outline:1px solid var(--gold)}
 button svg{width:21px;height:21px;flex:none}
-#cover{background:linear-gradient(90deg,#0c11226e,transparent 63%),url(assets/cover.webp) 55% center/cover}
+#cover{background:linear-gradient(90deg,#0c11226e,transparent 63%),url(cover.webp) 55% center/cover}
 .title{position:absolute;left:23%;top:51%;width:min(34vw,410px);text-align:center;transform:translate(-50%,-50%);text-shadow:0 3px 25px #121522}
 .en{display:flex;align-items:center;justify-content:center;gap:18px;font:14px Georgia;letter-spacing:.46em;color:var(--gold)}
 .en:before,.en:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,#e9cb9c)}
@@ -32,7 +32,7 @@ main{padding:16px 5% 30px;max-height:68dvh;overflow:auto}main button{padding:13p
 .list span{color:var(--gold);width:6em;flex:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid button{display:block;padding:0;text-align:left;font-size:13px;letter-spacing:0}.grid img{width:100%;display:block;border-radius:6px;margin-bottom:4px}
 main label{display:block;margin:20px 0;color:var(--gold)}main label button{color:white;border:1px solid #fff2;padding:6px 15px;margin:6px;border-radius:20px}main button.on{background:#ffe8c51c;border-color:var(--gold)}
 @media(max-aspect-ratio:1/1){
-#cover{background:linear-gradient(transparent 30%,#10132344 45%,#101322ef 73%,#101322),url(assets/cover.webp) 74% top/auto 78% no-repeat}
+#cover{background:linear-gradient(transparent 30%,#10132344 45%,#101322ef 73%,#101322),url(cover.webp) 74% top/auto 78% no-repeat}
 .title{left:50%;top:auto;bottom:max(4vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:96%}h1{font-size:min(23vw,11vh);margin:0}.en{font-size:12px}p{margin:1vh auto 4vh}nav{margin-top:12px}
 #scene{inset:10% 0 33%}article{padding:3vh 5% max(15px,env(safe-area-inset-bottom))}#line{min-height:10em;line-height:1.7;font-size:min(var(--text),5.5vw);max-height:36vh}
 footer{gap:3px;font-size:14px}footer button{padding:8px 5px}#chapter{max-width:49vw;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 12px}aside,section header{gap:6px} .grid{grid-template-columns:repeat(2,1fr)}
@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
 [hidden]{display:none!important}
 @media(pointer:coarse){.dust i{animation:none}section header button,aside button{backdrop-filter:none;background:#101322a6}#chapter{font-size:14px}}
 @media(max-width:450px) and (orientation:portrait){#frame{width:100%}#line{font-size:min(var(--text),6.4vw)}}
-#onlyNew{font-size:14px;padding:5px 10px;border:1px solid #eacfaa55;border-radius:20px;letter-spacing:0}#panel{font-size:clamp(15px,4vw,21px)}.grid button small{display:block;color:var(--gold);font-size:13px}</style><link rel="preload" as="image" href="assets/cover.webp"></head>
+#onlyNew{font-size:14px;padding:5px 10px;border:1px solid #eacfaa55;border-radius:20px;letter-spacing:0}#panel{font-size:clamp(15px,4vw,21px)}.grid button small{display:block;color:var(--gold);font-size:13px}</style><link rel="preload" as="image" href="cover.webp"></head>
 <body>
 <section id="cover"><div class="dust"></div>
 <div class="title">
@@ -82,4 +82,214 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold)}
 <footer><button onclick="go(pos-1)" id="prev">上一页</button><span id="number"></span><button onclick="toggle()" id="auto">自动</button><button data-i="image" onclick="menu(1)" title="画廊"></button><button onclick="advance()" id="next">下一页</button></footer></article></section>
 <aside><button id="full" title="全屏" data-i="full" onclick="fullscreen()"></button><button title="阅读设置" data-i="set" onclick="menu(2)"></button></aside>
 <dialog id="popup"><header><b id="panel"></b><button hidden id="onlyNew" onclick="menu(1,!newOnly)">只看新增</button><button title="关闭" data-i="close" onclick="popup.close()"></button></header><main id="items"></main></dialog>
-<script defer src="assets/story.js"></script><script defer src="assets/extra.js"></script><script defer src="assets/app.js?v=cg79"></script></body></html>
+<script src="story.js"></script>
+<script>
+// 页码从 1 开始，结束页包含在内。保留原画廊缩略图的分组。
+const originalGallery = new Map(art.map((page, j) => [page, 'g' + Math.floor(j/18)]))
+const scenes = [
+  [240,  44,   48, '露台边的温水'],
+  [241,  58,   63, '侧廊的灯'],
+  [242, 910,  915, '十一点的晚饭'],
+  [243,1818, 1823, '老纺织馆长廊'],
+  [244,1850, 1852, '愿意'],
+  [245,2270, 2274, '扶正杯壁'],
+  [246,2299, 2302, '星期天的两只杯子'],
+  [247, 49, 51, "袖口的白粉"],
+  [248, 120, 122, "焦掉的蘑菇"],
+  [249, 129, 134, "雨夜告白"],
+  [250, 140, 144, "迟来的拥抱"],
+  [251, 298, 304, "工作室的清晨"],
+  [252, 306, 308, "无法接通"],
+  [253, 319, 325, "调查结果"],
+  [254, 332, 337, "电梯门开"],
+  [255, 358, 362, "异国清晨"],
+  [256, 364, 370, "等不到的解释"],
+  [257, 372, 373, "归途"],
+  [258, 422, 428, "廊柱旁的重逢"],
+  [259, 534, 538, "清晨炖的汤"],
+  [260, 540, 544, "藏不住的笑"],
+  [261, 688, 692, "修理留声机"],
+  [262, 694, 697, "苹果也欺负你"],
+  [263, 705, 709, "门外的约定"],
+  [264, 761, 765, "躲在他怀里"],
+  [265, 772, 773, "早餐监督"],
+  [266, 776, 779, "午夜门边"],
+  [267, 809, 814, "会议桌前"],
+  [268, 816, 821, "想和你一起处理"],
+  [269, 826, 832, "不肯退后"],
+  [270, 2058, 2059, "守着他入睡"],
+  [271, 980, 983, "破裂的手机"],
+  [272, 994, 1000, "手术室门开"],
+  [273, 1079, 1080, "破晓的吻"],
+  [274, 1096, 1098, "我喜欢"],
+  [275, 1200, 1202, "床边的守候"],
+  [276, 1210, 1215, "连人带被抱紧"],
+  [277, 1218, 1221, "他的臂弯"],
+  [278, 1250, 1253, "发顶的吻"],
+  [279, 1399, 1404, "雨里相拥"],
+  [280, 1408, 1409, "伞下的吻"],
+  [281, 1446, 1452, "十指相扣"],
+  [282, 1455, 1461, "约法三章"],
+  [283, 1499, 1501, "整理领带"],
+  [284, 1520, 1521, "当众回应"],
+  [285, 1535, 1539, "江边夜风"],
+  [286, 1550, 1550, "临走前的吻"],
+  [287, 1616, 1618, "和她平视"],
+  [288, 1628, 1632, "替她擦泪"],
+  [289, 1638, 1642, "家里有急事"],
+  [290, 1772, 1778, "留下的花瓣"],
+  [291, 1919, 1923, "暂停施工"],
+  [292, 1926, 1931, "手里的安全帽"],
+  [293, 1950, 1953, "说出害怕"],
+  [294, 2046, 2050, "换我照顾你"],
+  [295, 2193, 2197, "背后的拥抱"],
+  [296, 2199, 2205, "很多个明年"],
+  [297, 2309, 2313, "杯沿有点歪"],
+  [298, 2317, 2318, "午后亲吻"],
+  [299, 199, 202, "掸去发间的灰"],
+  [300, 205, 205, "电影院的手心"],
+  [301, 207, 208, "系好安全带"],
+  [302, 292, 295, "冷掉的咖啡"],
+  [303, 451, 455, "工作室重开"],
+  [304, 465, 467, "等到了回复"],
+  [305, 560, 562, "办公室里的吻"],
+  [306, 1130, 1135, "真的只是顺路吗"],
+  [307, 1302, 1304, "转过来的屏幕"],
+  [308, 1305, 1308, "靠肩充电"],
+  [309, 1824, 1829, "六年的投影"],
+  [310, 2141, 2146, "票根背面"],
+  [311, 441, 442, "没有走远"],
+  [312, 953, 956, "地库里的身影"],
+  [313, 1178, 1180, "真跟我走"],
+  [314, 1705, 1710, "还有两条没回"],
+  [315, 2001, 2005, "扶他坐起"],
+  [316, 2007, 2011, "打给医生"],
+  [317, 2033, 2036, "试水温"],
+  [318, 2040, 2045, "你也可以麻烦我"]
+]
+const extraCG = new Map()
+for (const [id, first, lastPage, title] of scenes) {
+  extraCG.set(id, {file:'cg/'+id+'.webp', title})
+  for(let page=first;page<=lastPage;page++) pages[page-1][1]=id
+  art.push(first-1)
+}
+art.sort((a,b)=>a-b)
+;
+const groups={"161": 0, "11": 0, "151": 0, "12": 0, "13": 1, "162": 1, "148": 1, "164": 1, "158": 2, "221": 2, "165": 2, "142": 2, "14": 3, "181": 3, "15": 3, "16": 3, "141": 4, "17": 4, "18": 4, "222": 4, "19": 5, "163": 5, "166": 5, "155": 5, "182": 6, "183": 6, "152": 6, "21": 6, "179": 7, "184": 7, "146": 7, "22": 7, "144": 8, "23": 8, "143": 8, "168": 8, "24": 9, "25": 9, "26": 9, "27": 9, "28": 10, "185": 10, "186": 10, "231": 10, "31": 11, "153": 11, "167": 11, "171": 11, "157": 12, "173": 12, "32": 12, "33": 12, "149": 13, "34": 13, "35": 13, "172": 13, "36": 14, "211": 14, "223": 14, "29": 14, "37": 15, "38": 15, "39": 15, "188": 15, "187": 16, "224": 16, "175": 16, "41": 16, "42": 17, "43": 17, "174": 17, "44": 17, "154": 18, "226": 18, "225": 18, "45": 18, "46": 19, "232": 19, "47": 19, "227": 19, "48": 20, "189": 20, "49": 20, "51": 20, "191": 21, "52": 21, "192": 21, "53": 21, "212": 22, "54": 22, "193": 22, "147": 22, "55": 23, "213": 23, "56": 23, "195": 23, "61": 24, "57": 24, "194": 24, "58": 24, "196": 25, "59": 25, "214": 25, "234": 25, "197": 26, "62": 26, "63": 26, "64": 26, "233": 27, "199": 27, "176": 27, "198": 27, "65": 28, "66": 28, "67": 28, "215": 28, "68": 29, "145": 29, "69": 29, "237": 29, "156": 30, "71": 30, "72": 30, "73": 30, "74": 31, "75": 31, "77": 31, "76": 31, "78": 32, "79": 32, "81": 32, "105": 32, "82": 33, "216": 33, "239": 33, "83": 33, "84": 34, "201": 34, "85": 34, "86": 34, "87": 35, "88": 35, "89": 35, "217": 35, "202": 36, "91": 36, "203": 36, "177": 36, "92": 37, "93": 37, "94": 37, "235": 37, "204": 38, "218": 38, "95": 38, "96": 38, "97": 39, "98": 39, "99": 39, "169": 39, "123": 40, "101": 40, "102": 40, "228": 40, "103": 41, "104": 41, "236": 41, "106": 41, "107": 42, "219": 42, "108": 42, "205": 42, "109": 43, "111": 43, "112": 43, "113": 43, "114": 44, "206": 44, "229": 44, "115": 44, "116": 45, "117": 45, "118": 45, "119": 45, "121": 46, "122": 46, "238": 46, "124": 46, "125": 47, "207": 47, "126": 47, "127": 47, "128": 48, "129": 48, "131": 48, "132": 48, "208": 49, "133": 49, "209": 49, "134": 49, "159": 50, "178": 50, "135": 50, "136": 50, "137": 51, "138": 51, "139": 51};
+const $=id=>document.getElementById(id),icons={
+ book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',
+ list:'M3 6H5M9 6H21M3 12H5M9 12H21M3 18H5M9 18H21',
+ image:'M3 4H21V20H3ZM3 17L9 11L14 16L17 13L21 17M17 8a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0',
+ full:'M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15',
+ set:'M3 7H7M13 7H21M3 17H12M18 17H21M13 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+ home:'M3 11L12 3L21 11V21H15V14H9V21H3Z',close:'M5 5L19 19M19 5L5 19'}
+function read(k,v){try{return +(localStorage.getItem('zn.'+k)??v)}catch{return v}}
+function write(k,v){try{localStorage.setItem('zn.'+k,v)}catch{}}
+let saved=read('page',0),pos=saved,size=read('size',21),speed=read('speed',5),timer,playing=false
+const last=pages.length-1,src=i=>'i/'+pages[i][1]+'.webp'
+if(saved)$('begin').textContent='继续阅读'
+document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[b.dataset.i]+'"/></svg>'))
+for(let i=0;i<36;i++){let e=document.createElement('i');e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(.8+Math.random()*2.5)+'px;aspect-ratio:1;animation-delay:-'+Math.random()*10+'s';document.querySelector('.dust').append(e)}
+if(!document.fullscreenEnabled)$('full').style.display='none'
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
+function prefs(){document.documentElement.style.setProperty('--text',size+'px')}
+prefs()
+$('seek').max=last
+$('seek').oninput=e=>go(+e.target.value)
+function go(i){
+ if(i<0||i>last)return
+ $('popup').close();$('cover').hidden=true;$('reader').hidden=false
+ pos=saved=i;write('page',i)
+ const [t,id,c]=pages[i],ch=chap[c]
+ $('line').textContent=t;$('line').scrollTop=0
+ $('chapter').textContent=ch[0]+'　'+ch[1]
+ $('number').textContent=(i+1)+' / '+pages.length
+ $('prev').disabled=i===0;$('next').textContent=i===last?'读完':'下一页'
+ $('seek').value=i
+ showPic(i)
+ if(i===last)playing=false
+ schedule()
+}
+function home(){playing=false;schedule();$('reader').hidden=true;$('cover').hidden=false;$('begin').lastChild.textContent=saved?'继续阅读':'开始阅读'}
+function advance(){if(pos===last)home();else go(pos+1)}
+function schedule(){clearTimeout(timer);$('auto').textContent=playing?'暂停':'自动';if(playing)timer=setTimeout(advance,1000*speed*Math.max(.65,pages[pos][0].length/35))}
+function toggle(){if(pos===last)return;playing=!playing;schedule()}
+let newOnly=false
+function menu(n,only=false){
+ newOnly=only
+ $('onlyNew').hidden=n!==1
+ $('onlyNew').textContent=only?'查看全部':'只看新增'
+ const gallery=only?art.filter(i=>extraCG.has(pages[i][1])):art
+ playing=false;schedule()
+ $('panel').textContent=['章节目录',(only?'新增画面':'回忆画廊')+' · '+gallery.length,'阅读设置'][n]
+ let m=$('items');m.className=['list','grid',''][n]
+ const opts=(k,arr,v,labels)=>arr.map((x,i)=>'<button class="'+(x===v?'on':'')+'" onclick="'+k+'='+x+';write(\''+k+'\','+x+');prefs();menu(2)">'+labels[i]+'</button>').join('')
+ m.innerHTML=n===0?chap.map(([a,b,i],c)=>'<button class="'+(pages[pos][2]===c?'on':'')+'" onclick="go('+i+')"><span>'+a+'</span>'+b+'</button>').join(''):n===1?gallery.map(i=>'<button onclick="go('+i+')"><img loading="lazy" width="504" height="332" data-page="'+i+'">'+(extraCG.has(pages[i][1])?'✦ ':'')+chap[pages[i][2]][0]+' · 第 '+(i+1)+' 页'+(extraCG.has(pages[i][1])?'<small>'+extraCG.get(pages[i][1]).title+'</small>':'')+'</button>').join(''):'<label>正文字号<br>'+opts('size',[16,19,21,25],size,['小','中','大','特大'])+'</label><label>自动翻页速度<br>'+opts('speed',[8,5,3],speed,['慢','适中','快'])+'</label>轻触画面或正文翻页，也可使用键盘左右方向键。阅读进度会自动保存在当前浏览器。'
+ if(!$('popup').open)$('popup').showModal()
+ m.scrollTop=0;watchGallery(n)
+}
+document.addEventListener('keydown',e=>{
+ if($('popup').open||$('reader').hidden)return
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();advance()}
+ if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1)}
+ if(e.key==='Escape')home()
+})
+
+const batches=new Map(),pending=new Map()
+function receive(name,data){
+ batches.set(name,data)
+ if(batches.size>10)batches.delete(batches.keys().next().value)
+}
+function load(name){
+ name=String(name)
+ if(batches.has(name))return Promise.resolve(batches.get(name))
+ if(pending.has(name))return pending.get(name)
+ let task=new Promise((ok,fail)=>{
+  const el=document.createElement('script')
+  el.onload=()=>{el.remove();batches.has(name)?ok(batches.get(name)):fail()}
+  el.onerror=()=>{el.remove();fail()}
+  el.src='./'+name+'.js';document.head.append(el)
+ }).finally(()=>pending.delete(name))
+ pending.set(name,task);return task
+}
+const uri=b=>'data:image/webp;base64,'+b
+let ticket=0,shown=-1,pre
+async function showPic(i){
+ const turn=++ticket,k=pages[i][1]
+ clearTimeout(pre);$('retry').hidden=true
+ try{
+  if(shown!==k){
+   const extra=extraCG.get(k), data=extra?null:await load(groups[k])
+   if(turn!==ticket)return
+   let img=new Image();img.src=extra?extra.file:uri(data[k])
+   if(img.decode)await img.decode()
+   if(turn!==ticket)return
+   $('frame').alt=extra?.title||'剧情画面';$('frame').src=img.src;$('blur').style.backgroundImage='url('+img.src+')';shown=k
+  }
+  if(!navigator.connection?.saveData)pre=setTimeout(()=>{
+    const upcoming=pages.slice(i+1,i+10).find(p=>!extraCG.has(p[1])&&!batches.has(String(groups[p[1]])))
+    if(upcoming)load(groups[upcoming[1]]).catch(()=>{})
+  },180)
+ }catch(e){if(turn===ticket){$('retry').hidden=false;playing=false;schedule()}}
+}
+let observer
+function watchGallery(n){
+ observer?.disconnect()
+ if(n!==1)return
+ const fill=async img=>{
+  let page=+img.dataset.page
+  const extra=extraCG.get(pages[page][1])
+  if(extra){img.alt=extra.title;img.src=extra.file;return}
+  try{const data=await load(originalGallery.get(page));img.src=uri(data[pages[page][1]])}catch{}
+ }
+ if('IntersectionObserver' in window)observer=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);fill(e.target)}
+ },{root:$('items'),rootMargin:'180px'})
+ document.querySelectorAll('.grid img').forEach(img=>observer?observer.observe(img):fill(img))
+}
+$('popup').addEventListener('close',()=>observer?.disconnect())
+document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;schedule()}})
+$('seek').oninput=e=>{const v=+e.target.value;$('number').textContent=(v+1)+' / '+pages.length;playing=false;schedule()}
+$('seek').onchange=e=>go(+e.target.value)
+
+</script></body></html>
